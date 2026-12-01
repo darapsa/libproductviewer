@@ -1,5 +1,10 @@
 #ifdef __APPLE__
-#include <ES2/gl.h>
+#include <TargetConditionals.h>
+#if TARGET_OS_IPHONE
+#include <OpenGLES/ES2/gl.h>
+#else
+#include <OpenGL/gl.h>
+#endif
 #else
 #include <GLES2/gl2.h>
 #endif

@@ -1,0 +1,14 @@
+# Maintainer: $ENV{USER}@${DOMAIN_NAME}
+pkgname=${CPACK_PACKAGE_NAME}
+pkgver=${CPACK_PACKAGE_VERSION}
+pkgrel=1
+pkgdesc="${CPACK_PACKAGE_DESCRIPTION_SUMMARY}"
+arch=('${CMAKE_SYSTEM_PROCESSOR}')
+url=${CPACK_PACKAGE_HOMEPAGE_URL}
+license=('${CPACK_RPM_PACKAGE_LICENSE}')
+depends=(libglvnd)
+
+package() {
+	cd "$startdir"
+	make DESTDIR="$pkgdir/" install
+}
