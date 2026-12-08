@@ -40,7 +40,7 @@ static GLuint compile(GLenum type, const char *shader)
 	GLint compiled;
 	glGetShaderiv(id, GL_COMPILE_STATUS, &compiled);
 	if (!compiled) {
-#ifdef DEBUG
+#ifndef NDEBUG
 		GLint len = 0;
 		glGetShaderiv(id, GL_INFO_LOG_LENGTH, &len);
 		if (len > 1) {
