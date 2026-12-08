@@ -89,6 +89,7 @@ void pv_init(const char *obj, void (*file_reader)(const char *, char **, size_t 
 	glClearColor(rgba[0], rgba[1], rgba[2], rgba[3]);
 	glViewport(0, 0, width, height);
 	glEnable(GL_CULL_FACE);
+	glEnable(GL_DEPTH_TEST);
 	model.program = glCreateProgram();
 	GLuint vert_id = compile(GL_VERTEX_SHADER, "product.vert");
 	glAttachShader(model.program, vert_id);
@@ -219,7 +220,7 @@ void pv_draw(unsigned int width, unsigned int height)
 	rotate(model_view, model.angle, 0.0, 1.0, 0.0);
 	multiply(model.matrix, model_view, perspective);
 	glUniformMatrix4fv(glGetUniformLocation(model.program, "u_matrix"), 1, GL_FALSE, &model.matrix[0][0]);
-	glClear(GL_COLOR_BUFFER_BIT);
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glDrawArrays(GL_TRIANGLES, 0, model.num_triangles * 3);
 }
 
