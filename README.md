@@ -22,6 +22,7 @@ $ sudo pacman -S libglvnd stb
 $ cmake -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHARED_LIBS:BOOL=ON ..
 $ make -j`nproc`
 $ makepkg -R
+$ sudo pacman -U libproductviewer-`date +%y.%m.%d`-1-`uname -m`.pkg.tar.*
 $ sudo pacman -U libproductviewer-*-`uname -m`.pkg.tar.*
 $ sudo pacman -D --asdeps libglvnd
 ```
@@ -32,7 +33,7 @@ $ sudo apt install libgles-dev libstb-dev
 $ cmake -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHARED_LIBS:BOOL=ON ..
 $ make -j`nproc`
 $ cpack -G DEB
-$ sudo apt install ./libproductviewer-*-`uname -s`.deb
+$ sudo apt install ./libproductviewer-`date +%y.%m.%d`-`uname -s`.deb
 ```
 
 ### Emscripten
@@ -48,7 +49,7 @@ $ sudo dnf install libglvnd-devel stb-devel
 $ cmake -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHARED_LIBS:BOOL=ON ..
 $ make -j`nproc`
 $ cpack -G RPM
-$ sudo dnf install libproductviewer-*-`uname -s`.rpm
+$ sudo dnf install libproductviewer-`date +%y.%m.%d`-`uname -s`.rpm
 ```
 
 ### FreeBSD
@@ -59,7 +60,7 @@ $ su -
 $ cmake -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHARED_LIBS:BOOL=ON ..
 $ make -j`nproc`
 $ cpack -G FREEBSD
-$ sudo pkg add libproductviewer-*-`uname -s`.pkg
+$ sudo pkg add libproductviewer-`date +%y.%m.%d`-`uname -s`.pkg
 $ sudo pkg set -yA 1 libglvnd
 ```
 
