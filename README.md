@@ -23,7 +23,6 @@ $ cmake -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_SHARED_LIBS:BOOL=ON ..
 $ make -j`nproc`
 $ makepkg -R
 $ sudo pacman -U libproductviewer-`date +%y.%m.%d`-1-`uname -m`.pkg.tar.*
-$ sudo pacman -U libproductviewer-*-`uname -m`.pkg.tar.*
 $ sudo pacman -D --asdeps libglvnd
 ```
 
